@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Commandes typées.
+    columns:
+      - name: orders_id
+        data_tests: [unique, not_null]
+      - name: customers_id
+        data_tests: [not_null]
+      - name: date_date
+        data_tests: [not_null]
+
+  - name: stg_sales
+    description: Lignes de vente typées (une ligne par produit d'une commande).
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: orders_id
+      - name: qty
+        data_tests: [not_null]

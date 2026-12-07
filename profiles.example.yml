@@ -1,0 +1,11 @@
+# Copier dans ~/.dbt/profiles.yml et adapter le projet GCP.
+astrafy:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: challenge-astrafy
+      dataset: astrafy
+      location: EU
+      threads: 4

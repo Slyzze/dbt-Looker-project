@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: astrafy
+    description: Données brutes du challenge (commandes et lignes de vente), dans BigQuery.
+    database: challenge-astrafy
+    schema: Astrafy
+    tables:
+      - name: Orders
+        description: Une ligne par commande.
+        columns:
+          - name: orders_id
+            data_tests: [unique, not_null]
+      - name: Sales
+        description: Une ligne par produit commandé.

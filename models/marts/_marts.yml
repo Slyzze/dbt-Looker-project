@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Une ligne par commande, avec quantité, chiffre d'affaires et segmentation
+      du client (New, Returning, VIP) calculée sur les 12 mois précédant la commande.
+    columns:
+      - name: orders_id
+        data_tests: [unique, not_null]
+      - name: order_segmentation
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [New, Returning, VIP]
+      - name: nb_orders_previous_12m
+        description: Nombre de commandes du client dans les 12 mois précédant celle-ci.
+
+  - name: mart_product_sales_monthly
+    description: Quantités et ventes nettes par produit et par mois.
+    columns:
+      - name: products_id
+        data_tests: [not_null]
+
+exposures:
+  - name: looker_studio_sales_dashboard
+    label: Tableau de bord ventes et segmentation
+    type: dashboard
+    url: https://lookerstudio.google.com/reporting/22194c92-6f61-49b2-95e8-aedabf0e2ca6
+    description: Commandes, produits par commande et segmentation client en 2023.
+    depends_on:
+      - ref('fct_orders')
+      - ref('mart_product_sales_monthly')
+    owner:
+      name: Virgile Gasnier

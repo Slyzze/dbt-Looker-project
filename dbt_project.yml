@@ -1,13 +1,19 @@
-name: 'astrafy_project'
-version: '1.0'
+name: astrafy_project
+version: "1.0.0"
 config-version: 2
-
-profile: 'default'
+profile: astrafy
 
 model-paths: ["models"]
+analysis-paths: ["analyses"]
 target-path: "target"
-clean-targets: ["target", "dbt_modules"]
+clean-targets: ["target", "dbt_packages"]
 
 models:
-    +schema: Astrafy
-    +materialized: view
+  astrafy_project:
+    +schema: astrafy
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
